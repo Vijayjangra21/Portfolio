@@ -6,7 +6,7 @@ A static Astro and TypeScript portfolio with nine homepage destinations, standal
 
 [Phone](docs/mobile.webp) · [Landscape phone](docs/landscape.webp) · [Tablet](docs/tablet.webp) · [Desktop](docs/desktop.webp) · [4K touchscreen](docs/touchscreen.webp) · [Light theme](docs/light.webp)
 
-[Test report](docs/validation.md) · [Artwork and prompt](docs/artwork.md)
+[Project summary and technology stack](docs/portfolio-summary.md) · [Test report](docs/validation.md) · [Artwork and prompt](docs/artwork.md)
 
 ## Run locally
 
