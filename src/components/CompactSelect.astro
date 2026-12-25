@@ -1,0 +1,48 @@
+---
+import { ChevronDown } from "@lucide/astro";
+
+interface Props {
+  label: string;
+  controls: string;
+  options: string[];
+}
+const { label, controls, options } = Astro.props;
+---
+
+<div class="picker">
+  <span aria-hidden="true">{options[0]}</span>
+  <ChevronDown size={18} aria-hidden="true" />
+  <select aria-label={label} aria-controls={controls}>
+    {options.map((option) => <option>{option}</option>)}
+  </select>
+</div>
+
+<style>
+  /* The label can wrap onto two lines while the native select handles taps and keys. */
+  .picker {
+    display: var(--picker-display, none);
+    position: relative;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: var(--target);
+    background: var(--raised);
+    border: 1px solid var(--border);
+    padding: 0.625rem 0.875rem;
+    border-radius: 0.5rem;
+    line-height: 1.4;
+  }
+  .picker:focus-within {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+  }
+  select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+</style>

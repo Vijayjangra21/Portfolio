@@ -1,0 +1,165 @@
+---
+import { BookOpen, Search, ArrowUpRight } from "@lucide/astro";
+import { publishedArticles, readingTime } from "../lib/articles";
+import { base } from "../lib/paths";
+const articles = await publishedArticles();
+const groups = [...new Set(articles.map((a) => a.data.category))];
+---
+
+<section id="insights" class="section">
+  <div class="wrap">
+    <div class="section-heading"><div class="eyebrow">Insights</div><h2>Technical writing</h2></div>
+    {
+      articles.length > 0 ? (
+        <>
+          <div class="search">
+            <label>
+              <>
+                <span class="sr-only">Search articles</span>
+                <Search size={18} />
+                <input id="query" type="search" placeholder="Search articles" />
+              </>
+            </label>
+            <select aria-label="Article category">
+              <option value="">All categories</option>
+              {groups.map((g) => (
+                <option>{g}</option>
+              ))}
+            </select>
+          </div>
+          <div class="results">
+            {articles.map((a) => (
+              <a class="card" href={base + "insights/" + a.id + "/"} data-category={a.data.category}>
+                <span class="date">
+                  {a.data.category} · {readingTime(a)}
+                </span>
+                <h3>
+                  {a.data.title} <ArrowUpRight size={20} />
+                </h3>
+                <p>{a.data.description}</p>
+              </a>
+            ))}
+          </div>
+          <p id="no-matches" role="status" hidden>
+            No articles match your search. Try a different topic or category.
+          </p>
+        </>
+      ) : (
+        <div class="empty card">
+          <>
+            <BookOpen size={31} class="accent" />
+            <div>
+              <>
+                <h3>No articles published yet</h3>
+                <p>
+                  Explore my <a href="#research">research interests</a> in industrial AI and computer
+                  vision.
+                </p>
+              </>
+            </div>
+          </>
+        </div>
+      )
+    }
+  </div>
+</section>
+<script>
+  const query = document.querySelector<HTMLInputElement>("#query");
+  const category = document.querySelector<HTMLSelectElement>("#insights select");
+  if (query && category) {
+    function search() {
+      let count = 0;
+      document.querySelectorAll<HTMLElement>(".results a").forEach((a) => {
+        a.hidden =
+          !!(category!.value && a.dataset.category !== category!.value) ||
+          !a.textContent.toLowerCase().includes(query!.value.trim().toLowerCase());
+        if (!a.hidden) count++;
+      });
+      document.querySelector<HTMLElement>("#no-matches")!.hidden = count > 0;
+    }
+    query.addEventListener("input", search);
+    category.addEventListener("change", search);
+    search();
+  }
+</script>
+<style>
+  .empty,
+  .search,
+  .results {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+  }
+  .empty,
+  .results a {
+    padding: clamp(1rem, 3vw, 2.5rem);
+  }
+  .empty h3 {
+    font-size: 1.26rem;
+    margin-bottom: 6px;
+  }
+  .empty a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .search {
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  label {
+    position: relative;
+    flex: 1 1 250px;
+    min-width: 0;
+  }
+  label svg {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--subtle);
+  }
+  input,
+  select {
+    min-height: max(var(--target), 3.125rem);
+    font-size: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card);
+    padding-inline: 16px;
+    max-width: 100%;
+  }
+  input {
+    width: 100%;
+    padding-left: 2.875rem;
+  }
+  .results {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+  h3 {
+    display: flex;
+    justify-content: space-between;
+    margin-block: 12px;
+  }
+  @media (max-width: 650px) {
+    .results {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    select {
+      width: 100%;
+    }
+    .empty {
+      align-items: start;
+    }
+  }
+  @media (max-width: 374px) {
+    .empty {
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+  }
+</style>

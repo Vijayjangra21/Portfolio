@@ -1,0 +1,97 @@
+---
+import { render } from "astro:content";
+import { ArrowLeft, Share2 } from "@lucide/astro";
+import { publishedArticles, readingTime } from "../../lib/articles";
+import Site from "../../layouts/Site.astro";
+import { profile } from "../../data/profile";
+import { base } from "../../lib/paths";
+export async function getStaticPaths() {
+  return (await publishedArticles()).map((article) => ({
+    params: { slug: article.id },
+    props: { article },
+  }));
+}
+const { article } = Astro.props;
+const { title, description, category, date, image } = article.data;
+const { Content } = await render(article);
+const related = (await publishedArticles())
+  .filter((a) => a.id !== article.id && a.data.category === category)
+  .slice(0, 3);
+---
+
+<Site title={title} description={description} image={image} date={date}>
+  <article class="reading wrap">
+    <a class="inline-link" href={base + "#insights"}><ArrowLeft size={17} />All insights</a>
+    <div class="eyebrow">{category}</div>
+    <h1>{title}</h1><p class="standfirst">{description}</p>
+    <p>
+      {profile.name} · <time datetime={date!.toISOString()}
+        >{date!.toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" })}</time
+      > · {readingTime(article)}
+    </p>
+    <div class="prose"><Content /></div>
+    <div class="resource-links">
+      <button type="button" id="share" class="btn"><Share2 size={18} /> Share article</button>
+      {
+        Astro.site && (
+          <a
+            rel="noreferrer"
+            class="btn"
+            href={
+              "https://www.linkedin.com/sharing/share-offsite/?url=" +
+              encodeURIComponent(new URL(Astro.url.pathname, Astro.site).href)
+            }
+          >
+            Share on LinkedIn
+          </a>
+        )
+      }
+    </div>
+    <p id="share-message" role="status"></p>
+    {
+      related.length > 0 && (
+        <aside>
+          <h2>Related articles</h2>
+          {related.map((a) => (
+            <p>
+              <a class="inline-link" href={base + "insights/" + a.id + "/"}>
+                {a.data.title}
+              </a>
+            </p>
+          ))}
+        </aside>
+      )
+    }
+  </article>
+</Site>
+<script>
+  document.querySelector<HTMLButtonElement>("#share")!.onclick = async () => {
+    const message = document.querySelector("#share-message")!;
+    try {
+      if (navigator.share) await navigator.share({ title: document.title, url: location.href });
+      else {
+        await navigator.clipboard.writeText(location.href);
+        message.textContent = "Article link copied.";
+      }
+    } catch (err) {
+      if (!(err instanceof DOMException && err.name === "AbortError"))
+        message.textContent = "Copy this link to share the article — " + location.href;
+    }
+  };
+</script>
+<style>
+  .prose :global(pre) {
+    max-width: 100%;
+    overflow: auto;
+    border-radius: 12px;
+    padding: 20px;
+    font-size: 0.9rem;
+  }
+  .prose :global(a) {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+  .prose :global(p) {
+    font-size: 1.07rem;
+  }
+</style>

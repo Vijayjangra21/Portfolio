@@ -1,0 +1,224 @@
+.site-header {
+  position: sticky;
+  top: 0;
+  padding-top: env(safe-area-inset-top);
+  z-index: 20;
+  background: var(--header);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
+}
+.navbar,
+.actions,
+#navigation,
+.more button {
+  display: flex;
+  align-items: center;
+}
+.navbar {
+  height: var(--header-h);
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+.brand {
+  color: var(--text);
+  white-space: nowrap;
+  font: 700 1.3rem var(--display);
+  letter-spacing: -0.05em;
+}
+.brand img {
+  width: 3rem;
+}
+[data-theme="light"] .brand img {
+  background: #081827;
+  padding: 4px;
+  border-radius: 6px;
+}
+.actions {
+  gap: 1.125rem;
+}
+.theme {
+  border-color: var(--line);
+  background: var(--card);
+}
+#menu,
+.close,
+.moon,
+[data-theme="light"] .sun {
+  display: none;
+}
+[data-theme="light"] .moon {
+  display: block;
+}
+.connect {
+  min-height: var(--target);
+  font-size: 0.88rem;
+  padding-inline: 1.125rem;
+  white-space: nowrap;
+}
+#navigation {
+  gap: clamp(1.125rem, 2.1vw, 2.1875rem);
+  color: var(--muted);
+  font-size: 0.91rem;
+  font-weight: 500;
+}
+#navigation a,
+.more button {
+  display: flex;
+  align-items: center;
+  min-width: var(--target);
+  min-height: var(--target);
+  position: relative;
+  padding: 0.5rem 0;
+}
+#navigation a[aria-current],
+.more:has(a[aria-current]) button,
+.more button:hover,
+.more button[aria-expanded="true"] {
+  color: var(--accent);
+}
+#navigation > a[aria-current]:after,
+.more:has(a[aria-current]) button:after {
+  content: "";
+  position: absolute;
+  height: 2px;
+  inset: auto 0 1px;
+  background: var(--accent);
+  box-shadow: 0 0 10px #04cfff65;
+}
+.more {
+  position: relative;
+}
+.more button {
+  gap: 5px;
+}
+#secondary {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: 0 15px 45px #01061236;
+  width: 16rem;
+  max-height: calc(
+    100dvh - var(--header-h) - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 1rem
+  );
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.75rem 1.25rem;
+  border-radius: 14px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+#more-button[aria-expanded="true"] + #secondary {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+#more-button[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+@media (max-width: 1250px) {
+  #navigation {
+    font-size: 0.86rem;
+    gap: 18px;
+  }
+  .actions {
+    gap: 12px;
+  }
+  .brand {
+    font-size: 1.17rem;
+  }
+}
+@media (max-width: 1100px) {
+  #menu {
+    display: inline-flex;
+    border: none;
+  }
+  #menu[aria-expanded="true"] .hamburger {
+    display: none;
+  }
+  #menu[aria-expanded="true"] .close {
+    display: block;
+  }
+  #navigation {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: grid;
+    gap: 0 1rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 0.75rem var(--gutter) max(1rem, env(safe-area-inset-bottom));
+    max-height: calc(100dvh - var(--header-h) - env(safe-area-inset-top) - 1px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 22px 32px #03070f44;
+    transform: translateY(-8px);
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity 0.2s,
+      transform 0.2s;
+    font-size: 1rem;
+  }
+  #navigation.open {
+    transform: none;
+    visibility: visible;
+    opacity: 1;
+  }
+  #navigation a {
+    padding: 0.625rem 0;
+  }
+  #navigation > a[aria-current]:after,
+  #more-button {
+    display: none;
+  }
+  .more,
+  #secondary {
+    display: contents;
+    visibility: inherit;
+    opacity: 1;
+  }
+}
+@media (max-width: 760px) {
+  #navigation {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  .navbar {
+    gap: 6px;
+  }
+  .brand {
+    gap: 7px;
+    font-size: 1.07rem;
+  }
+  .brand img {
+    width: 38px;
+  }
+  .actions {
+    gap: 3px;
+  }
+  .connect.btn {
+    font-size: 0.8rem;
+    padding-inline: 10px;
+    min-height: var(--target);
+  }
+  .connect svg {
+    display: none;
+  }
+}
+@media (max-width: 530px) {
+  #navigation {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 399px) {
+  .connect.btn {
+    display: none;
+  }
+}

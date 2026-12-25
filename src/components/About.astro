@@ -1,0 +1,351 @@
+---
+import { ArrowDownRight, ArrowUpRight, CodeXml, GraduationCap, Plus } from "@lucide/astro";
+import { profile, currentJob, jobs, verifiedMetrics } from "../data/profile";
+import { expertise } from "../data/expertise";
+import { projectPages } from "../data/projects";
+import { base, sitePath } from "../lib/paths";
+const highlights = projectPages.filter((project) => project.highlight);
+const { education, photo } = profile;
+const metrics = verifiedMetrics();
+const month = (value: string) =>
+  new Date(value + "-01T00:00:00Z").toLocaleDateString("en-US", {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+---
+
+<section id="about" class="section">
+  <div class="wrap split about">
+    <div>
+      <div class="eyebrow">About me</div>
+      <h2>
+        {profile.tagline.split(". ")[0]}. <span class="accent">{profile.tagline.split(". ")[1]}</span>
+      </h2>
+      {photo && <img src={sitePath(photo)} loading="lazy" width="360" height="420" alt={profile.name} />}
+    </div>
+    <div class="story">
+      <p>
+        I'm {profile.name}, an {profile.title.toLowerCase().replace("ai", "AI")} based in {
+          profile.location
+        }. I build automated inspection systems that help operators spot defects on production lines.
+      </p>
+      <p>
+        I started in {jobs.at(-1)!.start.slice(0, 4)} with AI applications and embedded vision. The gear inspection
+        illustrated on this site shows how my work fits together. I choose cameras and lighting to make defects
+        visible, train models to detect them and optimize them for <strong>NVIDIA Jetson</strong>.
+      </p>
+      <p>
+        At <strong>{currentJob.company}</strong>, I shape computer vision strategy, build the team and
+        guide industrial AI products from research through delivery. My interests also include
+        entrepreneurship, continuous learning and engineering leadership.
+      </p>
+      <a class="inline-link" href="#experience"
+        >Follow my professional journey <ArrowDownRight size={17} /></a
+      >
+    </div>
+  </div>
+</section>
+<section id="expertise" class="section">
+  <div class="wrap">
+    <div class="section-heading">
+      <div class="eyebrow">Core expertise</div><h2>From model to machine</h2>
+    </div>
+    <div class="skill-grid">
+      {
+        expertise.map(({ id, icon: Icon, name, value, skills }) => (
+          <details class="card skill" id={"skill-" + id}>
+            <summary>
+              <Icon size={32} class="accent" />
+              <Plus class="plus" size={20} />
+              <h3>{name}</h3>
+              <p>{value}</p>
+            </summary>
+            <ul class="tags">
+              {skills.map((s) => (
+                <li>{s}</li>
+              ))}
+            </ul>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+<section id="experience" class="section">
+  <div class="wrap split">
+    <div class="background">
+      <div class="eyebrow">Experience</div><h2>Professional journey</h2>
+      <div class="background-item">
+        <GraduationCap size={27} class="accent" /><div>
+          <h3>Education</h3><p>
+            {
+              [education.degree, education.specialization, education.university, education.year]
+                .filter(Boolean)
+                .join(" · ")
+            }
+          </p>
+        </div>
+      </div>
+      {
+        highlights.map((project) => (
+          <div class="background-item">
+            <CodeXml size={27} class="accent" />
+            <div>
+              <h3>Personal project</h3>
+              <p>{project.highlight}</p>
+              <a class="inline-link" href={base + "projects/" + project.slug + "/"}>
+                {project.name} <ArrowUpRight size={17} />
+              </a>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+    <div class="timeline">
+      {
+        jobs.map((job) => (
+          <details open={job.current}>
+            <summary>
+              <span class="date">
+                {job.current
+                  ? month(job.start) + " — Present"
+                  : job.end
+                    ? month(job.start) + " — " + month(job.end)
+                    : "Started " + month(job.start)}
+              </span>
+              <Plus size={21} class="plus" />
+              <h3>{job.title}</h3>
+              <strong>{job.company}</strong>
+            </summary>
+            <p class="meta">{[job.type, job.location].filter(Boolean).join(" · ")}</p>
+            <p>{job.summary}</p>
+            <ul>
+              {job.work.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+  {
+    metrics.length > 0 && (
+      <section class="wrap metrics">
+        <>
+          <h3>Professional milestones</h3>
+          <dl>
+            {metrics.map((m) => (
+              <div>
+                <dt>{m.label}</dt>
+                <dd>{m.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </>
+      </section>
+    )
+  }
+</section>
+<script>
+  function openSkill() {
+    if (!location.hash.startsWith("#skill-")) return;
+    const skill = document.getElementById(location.hash.slice(1));
+    if (skill instanceof HTMLDetailsElement) skill.open = true;
+  }
+  openSkill();
+  window.addEventListener("hashchange", openSkill);
+  document.querySelectorAll<HTMLAnchorElement>(".specialties a").forEach((link) =>
+    link.addEventListener("click", () => {
+      const skill = document.getElementById(link.hash.slice(1));
+      if (skill instanceof HTMLDetailsElement) skill.open = true;
+    }),
+  );
+</script>
+<style>
+  .about h2 {
+    max-width: 11em;
+  }
+  .about img {
+    margin-top: 30px;
+    border-radius: var(--radius);
+  }
+  .story p {
+    margin-bottom: 20px;
+  }
+  .story p:first-child {
+    font-size: 1.18rem;
+    line-height: 1.6;
+    color: var(--text);
+  }
+  .skill-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(18rem, 30%)), 1fr));
+    gap: 1.125rem;
+    align-items: start;
+  }
+  .skill {
+    transition: 0.25s;
+  }
+  .skill:hover,
+  .skill[open] {
+    border-color: var(--border);
+    background: var(--raised);
+  }
+  .skill summary {
+    padding: clamp(1.375rem, 2.2vw, 1.75rem);
+    min-height: 16rem;
+  }
+  .skill .accent {
+    width: 2rem;
+    height: 2rem;
+  }
+  .skill h3 {
+    font-size: 1.3rem;
+    margin: 1.5rem 0 0.75rem;
+    letter-spacing: -0.03em;
+  }
+  .skill p,
+  .timeline ul,
+  .background-item p {
+    font-size: 0.93rem;
+  }
+  .skill ul {
+    padding: 0 1.375rem 1.375rem;
+  }
+  .skill:last-child {
+    grid-column: 1/-1;
+  }
+  .skill:last-child summary {
+    min-height: unset;
+    padding-inline: 5.875rem 4rem;
+  }
+  .skill:last-child h3 {
+    margin-top: 0;
+  }
+  .skill:last-child .accent {
+    position: absolute;
+    left: 1.875rem;
+    top: 2rem;
+  }
+  .background-item {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2.25rem;
+  }
+  .background-item > svg {
+    width: 1.6875rem;
+    height: 1.6875rem;
+  }
+  .background-item h3 {
+    font-size: 1.12rem;
+    margin: 3px 0 6px;
+  }
+  .background-item .inline-link {
+    margin-top: 0.25rem;
+  }
+  .timeline details {
+    padding: 0 0 2rem 1.875rem;
+    border-left: 1px solid var(--border);
+    margin-left: 7px;
+  }
+  .timeline details:last-child {
+    border-color: transparent;
+    padding-bottom: 0;
+  }
+  .timeline summary {
+    padding: 0 2.25rem 0 0;
+  }
+  .timeline summary:before {
+    content: "";
+    position: absolute;
+    top: 0.47rem;
+    left: calc(-1.875rem - 6px);
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1px solid var(--accent);
+  }
+  .timeline details[open] summary:before {
+    background: var(--accent);
+    box-shadow: 0 0 0 5px var(--soft);
+  }
+  .timeline h3 {
+    margin: 7px 0 6px;
+  }
+  .timeline .meta {
+    font-size: 0.86rem;
+    color: var(--subtle);
+    margin: 4px 0 18px;
+  }
+  .timeline ul {
+    padding-left: 1.125rem;
+    margin-top: 12px;
+  }
+  .timeline li {
+    padding: 3px 0 3px 3px;
+  }
+  .timeline li::marker {
+    color: var(--accent);
+  }
+  .timeline .plus {
+    right: 0.25rem;
+    top: 15px;
+  }
+  .metrics {
+    margin-top: 50px;
+  }
+  .metrics dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 20px;
+  }
+  .metrics dd {
+    font: 600 2rem var(--display);
+    color: var(--accent);
+  }
+  @media (min-width: 690px) and (max-width: 900px) {
+    .background {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      column-gap: 2rem;
+    }
+    .background > :is(.eyebrow, h2) {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 900px) {
+    .about h2 {
+      max-width: none;
+    }
+  }
+  @media (max-width: 669px) {
+    .skill-grid {
+      gap: 12px;
+    }
+    .skill summary,
+    .skill:last-child summary {
+      min-height: 0;
+      padding: 22px;
+    }
+    .skill:last-child .accent {
+      position: static;
+    }
+    .skill h3,
+    .skill:last-child h3 {
+      margin-top: 16px;
+    }
+    .timeline details {
+      padding-left: 22px;
+    }
+    .timeline summary:before {
+      left: -28px;
+    }
+    .background-item {
+      margin-top: 1.5rem;
+    }
+  }
+</style>

@@ -1,0 +1,98 @@
+---
+import Site from "../../layouts/Site.astro";
+import { projectPages } from "../../data/projects";
+import { base, sitePath } from "../../lib/paths";
+import { ArrowLeft, ArrowUpRight } from "@lucide/astro";
+import { Image } from "astro:assets";
+export const getStaticPaths = () =>
+  projectPages.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+const { project: p } = Astro.props;
+const blocks = [
+  ["Problem", p.problem],
+  ["Technical approach", p.approach],
+  ["System architecture", p.architecture],
+  ["Challenges", p.challenges],
+  ["Results", p.results],
+  ["Business value", p.value],
+];
+---
+
+<Site title={p.name} description={p.overview}>
+  <article class="reading wrap">
+    <a class="inline-link" href={base + "#experience"}><ArrowLeft size={17} />Back to experience</a>
+    <div class="eyebrow">{[p.category, p.status].filter(Boolean).join(" · ")}</div>
+    <h1>{p.name}</h1>
+    <p class="standfirst">{p.overview}</p>
+    {
+      p.technologies && (
+        <ul class="tags">
+          {p.technologies.map((t) => (
+            <li>{t}</li>
+          ))}
+        </ul>
+      )
+    }
+    {
+      p.thumbnail && (
+        <Image
+          src={p.thumbnail}
+          alt={p.name}
+          widths={[480, 900, 1440]}
+          sizes="min(89vw, 50rem)"
+          loading="eager"
+        />
+      )
+    }
+    {
+      blocks.map(
+        ([title, body]) =>
+          body && (
+            <section>
+              <>
+                <h2>{title}</h2>
+                <p>{body}</p>
+              </>
+            </section>
+          ),
+      )
+    }
+    {
+      p.features && (
+        <section>
+          <>
+            <h2>Features</h2>
+            <ul>
+              {p.features.map((f) => (
+                <li>{f}</li>
+              ))}
+            </ul>
+          </>
+        </section>
+      )
+    }
+    {
+      p.video && (
+        <video controls preload="none" src={sitePath(p.video.src)}>
+          <track kind="captions" src={sitePath(p.video.captions)} srclang="en" default />
+        </video>
+      )
+    }
+    <div class="resource-links">
+      {
+        [
+          [p.github, "GitHub"],
+          [p.demo, "View project"],
+          [p.caseStudy, "Case study"],
+        ].map(
+          ([url, label]) =>
+            url && (
+              <a href={sitePath(url)} class="btn">
+                {label}
+                <ArrowUpRight size={17} />
+              </a>
+            ),
+        )
+      }
+    </div>
+  </article>
+</Site>

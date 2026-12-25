@@ -1,0 +1,117 @@
+---
+import { ArrowUp } from "@lucide/astro";
+import Header from "../components/Header.astro";
+import { profile, currentJob, links } from "../data/profile";
+import { base, sitePath } from "../lib/paths";
+import "../styles/global.css";
+import "../styles/header.css";
+import inter from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import display from "@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url";
+import { getImage } from "astro:assets";
+import inspection from "../assets/inspection.png";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  date?: Date;
+  noindex?: boolean;
+}
+const { title, description = profile.intro.split(". ")[0] + ".", image, date, noindex } = Astro.props;
+const pageTitle = title
+  ? title + " | " + profile.name
+  : profile.name + " | AI Engineer & Computer Vision Professional";
+const url = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+const home = Astro.site ? new URL(base, Astro.site) : undefined;
+const preview = image
+  ? sitePath(image)
+  : (await getImage({ src: inspection, width: 1200, height: 630, format: "jpg" })).src;
+const person = {
+  "@type": "Person",
+  name: profile.name,
+  jobTitle: profile.role,
+  url: home,
+  sameAs: links.map((link) => link.href),
+  worksFor: { "@type": "Organization", name: currentJob.company },
+  homeLocation: { "@type": "Country", name: profile.location },
+  knowsAbout: [
+    "Industrial AI",
+    "Computer Vision",
+    "Machine Vision",
+    "Edge AI",
+    "AI Product Engineering",
+    "Intelligent Automation",
+  ],
+};
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    person,
+    { "@type": "WebSite", name: profile.name, url: home, author: person },
+    ...(date
+      ? [
+          {
+            "@type": "BlogPosting",
+            headline: title,
+            author: person,
+            datePublished: date,
+            description,
+            url,
+          },
+        ]
+      : []),
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/svg+xml" href={base + "mark.svg"} />
+    {url && !noindex && <link rel="canonical" href={url} />}
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={date ? "article" : "website"} />
+    {url && <meta property="og:url" content={url} />}
+    <meta property="og:image" content={Astro.site ? new URL(preview, Astro.site) : preview} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href={inter} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={display} as="font" type="font/woff2" crossorigin="anonymous" />
+    {
+      !noindex && (
+        <script
+          type="application/ld+json"
+          is:inline
+          set:html={JSON.stringify(schema).replace(/</g, "\\u003c")}
+        />
+      )
+    }
+    <script is:inline>
+      try {
+        if (localStorage.getItem("vj-theme") === "light")
+          document.documentElement.dataset.theme = "light";
+      } catch {
+        /* Retain the default theme when storage is blocked. */
+      }
+    </script>
+    <!-- Analytics integration point. Add an approved consent mechanism before non-essential tracking. -->
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main"><slot /></main>
+    <footer>
+      <div class="wrap">
+        <a class="brand" href={base + "#home"}
+          ><img src={base + "mark.svg"} alt="" width="44" height="33" />{profile.name}</a
+        ><span>© {new Date().getFullYear()} {profile.name}</span>
+        <a class="to-top icon-btn" href="#main" aria-label="Back to top"><ArrowUp size={19} /></a>
+      </div>
+    </footer>
+  </body>
+</html>
