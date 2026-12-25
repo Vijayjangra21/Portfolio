@@ -1,0 +1,94 @@
+Create a practical file structure guide for my AI and computer vision portfolio. Write it in Markdown for a developer who is opening the project for the first time. Use the exact paths and filename casing in the tree below. If I attach source files, check them against the tree and flag any differences.
+
+Project context
+
+I’m Vijay Jangra, an AI engineer. The site presents my experience, industrial AI use cases, research interests, technology stack and contact links. Astro 7.5 and TypeScript 5.9 generate a static site using Node.js 24 and npm. The interface uses HTML, CSS, browser JavaScript and SVG. Python, PyTorch, OpenCV and NVIDIA Jetson are tools featured in my work. The website itself runs without a Python backend or database.
+
+What I want you to return
+
+1. Show a directory tree rooted at Portfolio/. Add short descriptions beside folders and key files. Group screenshots together if needed. Keep the two [slug].astro routes distinct.
+2. Explain how src/pages/index.astro assembles Hero, About, Engineering, Insights and Contact inside src/layouts/Site.astro. Show where the shared header, footer, page metadata and responsive styling come from.
+3. Trace one project from src/data/projects.ts through the Experience section in About.astro to src/pages/projects/[slug].astro. Explain how published, overview and highlight affect visibility. Then explain how Markdown articles use src/content.config.ts, src/lib/articles.ts and src/pages/insights/[slug].astro.
+4. Include a short table mapping common edits to the right file. Cover job history, email, phone, LinkedIn, project images, AI tools, article drafts, colors, mobile layout, navigation and deployment.
+5. Explain how the site runs locally at / and how PUBLIC_SITE_URL, astro.config.mjs and src/lib/paths.ts keep links and images working under /Portfolio/ on GitHub Pages. The target URL is https://vijayjangra21.github.io/Portfolio/.
+6. End with the commands for installing dependencies, starting development, testing and building. Distinguish tracked source files from generated folders such as node_modules/, .astro/, dist/ and test-results/.
+
+Keep the answer focused on the existing structure. Preserve the direct email, phone and LinkedIn links and the project highlights in About and Experience. Leave out the old résumé download, Market Pro and standalone Independent Work sections. Do not invent files, test results or deployment status. This request is for documentation only.
+
+Project tree
+
+Portfolio/
+├── .github/
+│   └── workflows/
+│       └── pages.yml
+├── docs/
+│   ├── artwork.md
+│   ├── desktop.webp
+│   ├── landscape.webp
+│   ├── light.webp
+│   ├── lighthouse.json
+│   ├── mobile.webp
+│   ├── portfolio-structure-prompt.txt
+│   ├── portfolio-summary.md
+│   ├── tablet.webp
+│   ├── touchscreen.webp
+│   ├── validation.md
+│   └── Vijay-Jangra-Portfolio.pdf
+├── public/
+│   └── mark.svg
+├── src/
+│   ├── articles/
+│   │   ├── engineering-note.md
+│   │   └── technical-guide.md
+│   ├── assets/
+│   │   ├── inspection.png
+│   │   └── portfolio-home.png
+│   ├── components/
+│   │   ├── About.astro
+│   │   ├── CompactSelect.astro
+│   │   ├── Contact.astro
+│   │   ├── Engineering.astro
+│   │   ├── Header.astro
+│   │   ├── Hero.astro
+│   │   └── Insights.astro
+│   ├── data/
+│   │   ├── categories.ts
+│   │   ├── expertise.ts
+│   │   ├── profile.ts
+│   │   ├── projects.ts
+│   │   ├── solutions.ts
+│   │   └── technology.ts
+│   ├── layouts/
+│   │   └── Site.astro
+│   ├── lib/
+│   │   ├── articles.ts
+│   │   └── paths.ts
+│   ├── pages/
+│   │   ├── insights/
+│   │   │   └── [slug].astro
+│   │   ├── projects/
+│   │   │   └── [slug].astro
+│   │   ├── [sitemap].xml.ts
+│   │   ├── 404.astro
+│   │   ├── index.astro
+│   │   └── robots.txt.ts
+│   ├── styles/
+│   │   ├── global.css
+│   │   ├── header.css
+│   │   └── hero.css
+│   └── content.config.ts
+├── tests/
+│   ├── configured.spec.ts
+│   ├── contact.test.ts
+│   └── portfolio.spec.ts
+├── .env.example
+├── .gitignore
+├── .nvmrc
+├── .prettierrc
+├── astro.config.mjs
+├── eslint.config.js
+├── package-lock.json
+├── package.json
+├── playwright.config.ts
+├── README.md
+└── tsconfig.json

@@ -29,3 +29,106 @@ My computer vision work uses Python, PyTorch, YOLO and OpenCV for image processi
 ## Validation
 
 The local production build passed 30 Playwright tests and two contact tests. Browser checks covered both themes, keyboard navigation, reduced motion and emulated touchscreens up to 3840 × 2160. See the [validation report](validation.md) for test conditions and limitations.
+
+## File structure
+
+[Copy the standalone AI prompt with the full file tree](portfolio-structure-prompt.txt)
+
+Start with [`src/pages/index.astro`](../src/pages/index.astro). It sets the order of the homepage sections. [`src/layouts/Site.astro`](../src/layouts/Site.astro) wraps each page with shared navigation, metadata and a footer.
+
+### Where to make changes
+
+| To update | Edit |
+| --- | --- |
+| Name, roles, experience and contact links | [`src/data/profile.ts`](../src/data/profile.ts) |
+| About, career timeline and contact layout | [`About.astro`](../src/components/About.astro) and [`Contact.astro`](../src/components/Contact.astro) in `src/components/` |
+| Project descriptions and screenshots | [`src/data/projects.ts`](../src/data/projects.ts) and [`src/assets/`](../src/assets/) |
+| Expertise, use cases and research topics | [`expertise.ts`](../src/data/expertise.ts), [`solutions.ts`](../src/data/solutions.ts) and [`technology.ts`](../src/data/technology.ts) in `src/data/` |
+| Theme, responsive layout and animations | [`src/styles/`](../src/styles/) and the styles inside individual Astro components |
+| Technical articles | Markdown files in [`src/articles/`](../src/articles/). [`src/content.config.ts`](../src/content.config.ts) defines the required fields. |
+| Site URL and GitHub Pages deployment | [`astro.config.mjs`](../astro.config.mjs) and [`.github/workflows/pages.yml`](../.github/workflows/pages.yml) |
+| Contact, navigation and accessibility checks | [`tests/`](../tests/) and [`playwright.config.ts`](../playwright.config.ts) |
+
+### Repository tree
+
+The tree lists files tracked by Git. Astro uses each `[slug].astro` template to build a separate page for each published project or article.
+
+```text
+Portfolio/
+├── .github/
+│   └── workflows/
+│       └── pages.yml
+├── docs/
+│   ├── artwork.md
+│   ├── desktop.webp
+│   ├── landscape.webp
+│   ├── light.webp
+│   ├── lighthouse.json
+│   ├── mobile.webp
+│   ├── portfolio-structure-prompt.txt
+│   ├── portfolio-summary.md
+│   ├── tablet.webp
+│   ├── touchscreen.webp
+│   ├── validation.md
+│   └── Vijay-Jangra-Portfolio.pdf
+├── public/
+│   └── mark.svg
+├── src/
+│   ├── articles/
+│   │   ├── engineering-note.md
+│   │   └── technical-guide.md
+│   ├── assets/
+│   │   ├── inspection.png
+│   │   └── portfolio-home.png
+│   ├── components/
+│   │   ├── About.astro
+│   │   ├── CompactSelect.astro
+│   │   ├── Contact.astro
+│   │   ├── Engineering.astro
+│   │   ├── Header.astro
+│   │   ├── Hero.astro
+│   │   └── Insights.astro
+│   ├── data/
+│   │   ├── categories.ts
+│   │   ├── expertise.ts
+│   │   ├── profile.ts
+│   │   ├── projects.ts
+│   │   ├── solutions.ts
+│   │   └── technology.ts
+│   ├── layouts/
+│   │   └── Site.astro
+│   ├── lib/
+│   │   ├── articles.ts
+│   │   └── paths.ts
+│   ├── pages/
+│   │   ├── insights/
+│   │   │   └── [slug].astro
+│   │   ├── projects/
+│   │   │   └── [slug].astro
+│   │   ├── [sitemap].xml.ts
+│   │   ├── 404.astro
+│   │   ├── index.astro
+│   │   └── robots.txt.ts
+│   ├── styles/
+│   │   ├── global.css
+│   │   ├── header.css
+│   │   └── hero.css
+│   └── content.config.ts
+├── tests/
+│   ├── configured.spec.ts
+│   ├── contact.test.ts
+│   └── portfolio.spec.ts
+├── .env.example
+├── .gitignore
+├── .nvmrc
+├── .prettierrc
+├── astro.config.mjs
+├── eslint.config.js
+├── package-lock.json
+├── package.json
+├── playwright.config.ts
+├── README.md
+└── tsconfig.json
+```
+
+Running `npm ci` installs dependencies in `node_modules/`. Astro uses `.astro/` for local cache and generated types. Running `npm run build` writes the publishable site to `dist/`. Git ignores these generated folders.
