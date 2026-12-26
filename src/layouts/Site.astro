@@ -1,7 +1,7 @@
 ---
 import { ArrowUp } from "@lucide/astro";
 import Header from "../components/Header.astro";
-import { profile, currentJob, links } from "../data/profile";
+import { profile, currentJob } from "../data/profile";
 import { base, sitePath } from "../lib/paths";
 import "../styles/global.css";
 import "../styles/header.css";
@@ -31,7 +31,7 @@ const person = {
   name: profile.name,
   jobTitle: profile.role,
   url: home,
-  sameAs: links.map((link) => link.href),
+  sameAs: [profile.linkedin],
   worksFor: { "@type": "Organization", name: currentJob.company },
   homeLocation: { "@type": "Country", name: profile.location },
   knowsAbout: [
@@ -99,7 +99,6 @@ const schema = {
         /* Retain the default theme when storage is blocked. */
       }
     </script>
-    <!-- Analytics integration point. Add an approved consent mechanism before non-essential tracking. -->
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

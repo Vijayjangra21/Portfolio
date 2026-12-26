@@ -81,4 +81,3 @@ export const logos: Record<string, { path: string }> = {
   GitHub: siGithub,
   "React.js": siReact,
 };
-export const hiddenTechnologies: string[] = [];

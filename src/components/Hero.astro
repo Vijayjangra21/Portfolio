@@ -84,10 +84,8 @@ const layers = [
       {
         specialties.map(({ label, icon: Icon, target }) => (
           <a href={"#skill-" + target}>
-            <>
-              <Icon size={30} />
-              <span>{label}</span>
-            </>
+            <Icon size={30} />
+            <span>{label}</span>
           </a>
         ))
       }

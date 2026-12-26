@@ -87,8 +87,7 @@ body {
 }
 button,
 input,
-select,
-textarea {
+select {
   font: inherit;
   color: inherit;
 }
@@ -129,13 +128,11 @@ summary:hover {
   display: none !important;
 }
 img,
-video,
 svg {
   display: block;
   max-width: 100%;
 }
-img,
-video {
+img {
   height: auto;
 }
 svg {
@@ -218,8 +215,7 @@ strong {
   color: var(--ink);
   border-color: transparent;
 }
-.btn.primary:enabled:hover,
-a.primary:hover {
+.btn.primary:hover {
   box-shadow: 0 0 26px #04d9ff33;
   transform: translateY(-2px);
   background: color-mix(in srgb, var(--button), var(--ink) 12%);
@@ -239,10 +235,6 @@ a.primary:hover {
 .inline-link:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
-}
-.btn:disabled {
-  cursor: not-allowed;
-  opacity: 0.65;
 }
 .eyebrow {
   color: var(--accent);
@@ -266,10 +258,6 @@ a.primary:hover {
 }
 .section-heading {
   margin-bottom: 2.625rem;
-}
-.section-heading p {
-  max-width: 38.75rem;
-  margin-top: 18px;
 }
 .card {
   border: 1px solid var(--line);
@@ -463,8 +451,7 @@ details[open] .plus {
   line-height: 1.85;
   margin: 14px 0;
 }
-.reading img,
-.reading video {
+.reading img {
   margin: 34px auto;
   border: 1px solid var(--line);
   border-radius: var(--radius);

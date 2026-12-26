@@ -2,14 +2,8 @@
 import { Plus, ChevronRight, Orbit } from "@lucide/astro";
 import CompactSelect from "./CompactSelect.astro";
 import { solutions } from "../data/solutions";
-import { logos, topics, hiddenTechnologies, stack } from "../data/technology";
+import { logos, topics, stack } from "../data/technology";
 import { profile } from "../data/profile";
-const categories = stack
-  .map((group) => ({
-    ...group,
-    items: group.items.filter((item) => !hiddenTechnologies.includes(item)),
-  }))
-  .filter((group) => group.items.length > 0);
 const numbered = solutions.map((solution, index) => ({ solution, index }));
 const midpoint = Math.ceil(numbered.length / 2);
 const solutionColumns = [numbered.slice(0, midpoint), numbered.slice(midpoint)];
@@ -30,11 +24,9 @@ const number = (i: number) => String(i + 1).padStart(2, "0");
             {column.map(({ solution: s, index }) => (
               <details name="solution">
                 <summary>
-                  <>
-                    <span class="date">{number(index)}</span>
-                    <h3>{s.title}</h3>
-                    <Plus size={20} class="plus" />
-                  </>
+                  <span class="date">{number(index)}</span>
+                  <h3>{s.title}</h3>
+                  <Plus size={20} class="plus" />
                 </summary>
                 <div class="solution">
                   <p>{s.problem}</p>
@@ -116,60 +108,58 @@ const number = (i: number) => String(i + 1).padStart(2, "0");
     </div>
   </div>
 </section>
-{
-  categories.length > 0 && (
-    <section id="stack" class="section">
-      <div class="wrap">
-        <div class="section-heading">
-          <>
-            <div class="eyebrow">Technology stack</div>
-            <h2>Engineering toolkit</h2>
-          </>
-        </div>
-        <div class="split toolkit">
-          <div class="categories">
-            <CompactSelect
-              label="Technology category"
-              controls="tools"
-              options={categories.map(({ name }) => name)}
-            />
-            {categories.map(({ name, icon: Icon }, i) => (
-              <button type="button" aria-pressed={i === 0} aria-controls="tools">
-                <Icon size={21} />
-                {name}
-                <ChevronRight class="arrow" size={17} />
-              </button>
-            ))}
-          </div>
-          <div id="tools" aria-live="polite">
-            {categories.map(({ items, icon: Icon }, i) => (
-              <ul hidden={i !== 0}>
-                {items.map((item) => (
-                  <li class="card">
-                    {logos[item] ? (
-                      <svg
-                        width="34"
-                        height="34"
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        aria-hidden="true"
-                      >
-                        <path d={logos[item].path} />
-                      </svg>
-                    ) : (
-                      <Icon size={34} />
-                    )}
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            ))}
-          </div>
-        </div>
+<section id="stack" class="section">
+  <div class="wrap">
+    <div class="section-heading">
+      <div class="eyebrow">Technology stack</div>
+      <h2>Engineering toolkit</h2>
+    </div>
+    <div class="split toolkit">
+      <div class="categories">
+        <CompactSelect
+          label="Technology category"
+          controls="tools"
+          options={stack.map(({ name }) => name)}
+        />
+        {
+          stack.map(({ name, icon: Icon }, i) => (
+            <button type="button" aria-pressed={i === 0} aria-controls="tools">
+              <Icon size={21} />
+              {name}
+              <ChevronRight class="arrow" size={17} />
+            </button>
+          ))
+        }
       </div>
-    </section>
-  )
-}
+      <div id="tools" aria-live="polite">
+        {
+          stack.map(({ items, icon: Icon }, i) => (
+            <ul hidden={i !== 0}>
+              {items.map((item) => (
+                <li class="card">
+                  {logos[item] ? (
+                    <svg
+                      width="34"
+                      height="34"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path d={logos[item].path} />
+                    </svg>
+                  ) : (
+                    <Icon size={34} />
+                  )}
+                  {item}
+                </li>
+              ))}
+            </ul>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
 <script>
   function switcher(controls: string, panels: string, diagram?: string) {
     const picker = document.querySelector<HTMLSelectElement>(controls + " select");

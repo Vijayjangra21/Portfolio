@@ -7,4 +7,5 @@ dist/
 .wrangler/
 test-results/
 playwright-report/
+*.log
 .DS_Store

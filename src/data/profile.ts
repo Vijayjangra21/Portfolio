@@ -1,7 +1,3 @@
-type Link = { label: string; href?: string; commercial?: boolean };
-type Metric = { label: string; value: string; verified: boolean };
-type Education = { degree: string; university?: string; specialization?: string; year?: string };
-
 export const profile = {
   name: "Vijay Jangra",
   role: "AI Engineer",
@@ -11,20 +7,10 @@ export const profile = {
   mission: "Bridging Artificial Intelligence, Engineering and Business Value.",
   intro:
     "I design and develop intelligent, scalable and reliable AI systems that transform complex real-world problems into practical technology solutions. My expertise spans computer vision, industrial automation, edge AI deployment, system architecture and end-to-end AI product engineering.",
-  education: { degree: "Bachelor of Technology (B.Tech)" } as Education,
-  photo: "", // root-relative public image, e.g. /portrait.webp
+  education: "Bachelor of Technology (B.Tech)",
   email: "vijay.jangra2002@gmail.com",
   phone: "+91 93548 24759",
-  allowCommercial: false,
-  platforms: [
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/vijayjangra-ai/" },
-    { label: "GitHub" },
-    { label: "YouTube" },
-    { label: "Upwork", commercial: true },
-    { label: "Fiverr", commercial: true },
-  ] as Link[],
-  metrics: [] as Metric[],
-  showCurrentTenure: false,
+  linkedin: "https://www.linkedin.com/in/vijayjangra-ai/",
 };
 
 export const jobs = [
@@ -48,7 +34,6 @@ export const jobs = [
     company: "BEQ Imaging Solutions India Pvt. Ltd.",
     title: "AI Application Engineer",
     start: "2024-06",
-    end: "", // Add confirmed YYYY-MM only. An empty end does not imply a current role.
     type: "Full-time",
     summary:
       "I developed computer vision applications for automated inspection and real-time visual analysis.",
@@ -72,23 +57,3 @@ export const jobs = [
 ];
 export const currentJob = jobs.find((job) => job.current)!;
 export const phoneHref = "tel:" + profile.phone.replace(/[\s()-]/g, "");
-export const links = profile.platforms.filter(
-  (item): item is Link & { href: string } =>
-    !!item.href && item.href.startsWith("https://") && (!item.commercial || profile.allowCommercial),
-);
-
-export function verifiedMetrics() {
-  const metrics = profile.metrics.filter((metric) => metric.verified && metric.value.trim());
-  if (profile.showCurrentTenure) {
-    const today = new Date();
-    const [year, month] = currentJob.start.split("-").map(Number);
-    const months = (today.getUTCFullYear() - year) * 12 + today.getUTCMonth() + 1 - month;
-    if (months > 0)
-      metrics.unshift({
-        label: "Months at " + currentJob.company,
-        value: String(months),
-        verified: true,
-      });
-  }
-  return metrics;
-}

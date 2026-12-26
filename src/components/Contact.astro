@@ -1,17 +1,17 @@
 ---
-import { ArrowUpRight, ContactRound, Globe, Mail, MapPin, Phone } from "@lucide/astro";
-import { profile, links, phoneHref } from "../data/profile";
+import { ArrowUpRight, ContactRound, Mail, MapPin, Phone } from "@lucide/astro";
+import { profile, phoneHref } from "../data/profile";
 
 const channels = [
   { label: "Email", value: profile.email, href: "mailto:" + profile.email, icon: Mail },
   { label: "Phone", value: profile.phone, href: phoneHref, icon: Phone },
-  ...links.map(({ label, href }) => ({
-    label,
-    value: href.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, ""),
-    href,
-    icon: label === "LinkedIn" ? ContactRound : Globe,
-  })),
-].filter(({ value }) => value);
+  {
+    label: "LinkedIn",
+    value: profile.linkedin.replace("https://www.", "").replace(/\/$/, ""),
+    href: profile.linkedin,
+    icon: ContactRound,
+  },
+];
 ---
 
 <section class="section" id="contact" aria-labelledby="contact-heading">

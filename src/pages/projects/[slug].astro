@@ -12,7 +12,6 @@ const blocks = [
   ["Technical approach", p.approach],
   ["System architecture", p.architecture],
   ["Challenges", p.challenges],
-  ["Results", p.results],
   ["Business value", p.value],
 ];
 ---
@@ -20,7 +19,7 @@ const blocks = [
 <Site title={p.name} description={p.overview}>
   <article class="reading wrap">
     <a class="inline-link" href={base + "#experience"}><ArrowLeft size={17} />Back to experience</a>
-    <div class="eyebrow">{[p.category, p.status].filter(Boolean).join(" · ")}</div>
+    <div class="eyebrow">{p.category} · {p.status}</div>
     <h1>{p.name}</h1>
     <p class="standfirst">{p.overview}</p>
     {
@@ -48,10 +47,8 @@ const blocks = [
         ([title, body]) =>
           body && (
             <section>
-              <>
-                <h2>{title}</h2>
-                <p>{body}</p>
-              </>
+              <h2>{title}</h2>
+              <p>{body}</p>
             </section>
           ),
       )
@@ -59,40 +56,23 @@ const blocks = [
     {
       p.features && (
         <section>
-          <>
-            <h2>Features</h2>
-            <ul>
-              {p.features.map((f) => (
-                <li>{f}</li>
-              ))}
-            </ul>
-          </>
+          <h2>Features</h2>
+          <ul>
+            {p.features.map((f) => (
+              <li>{f}</li>
+            ))}
+          </ul>
         </section>
       )
     }
     {
-      p.video && (
-        <video controls preload="none" src={sitePath(p.video.src)}>
-          <track kind="captions" src={sitePath(p.video.captions)} srclang="en" default />
-        </video>
+      p.demo && (
+        <div class="resource-links">
+          <a href={sitePath(p.demo)} class="btn">
+            View project <ArrowUpRight size={17} />
+          </a>
+        </div>
       )
     }
-    <div class="resource-links">
-      {
-        [
-          [p.github, "GitHub"],
-          [p.demo, "View project"],
-          [p.caseStudy, "Case study"],
-        ].map(
-          ([url, label]) =>
-            url && (
-              <a href={sitePath(url)} class="btn">
-                {label}
-                <ArrowUpRight size={17} />
-              </a>
-            ),
-        )
-      }
-    </div>
   </article>
 </Site>

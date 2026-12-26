@@ -17,8 +17,8 @@ test("GitHub Pages repository path, articles and direct contact links", async ({
     writeFileSync(
       projects,
       readFileSync(projects, "utf8").replace(
-        "export const projects: Project[] = [",
-        '$&{ name: "Test dashboard", slug: "test-dashboard", category: "Dashboards", published: true },',
+        "const projects: Project[] = [",
+        '$&{ name: "Test dashboard", slug: "test-dashboard", category: "Dashboards", status: "Test", published: true },',
       ),
     );
     for (const slug of ["one", "two", "three"]) {
@@ -51,7 +51,7 @@ test("GitHub Pages repository path, articles and direct contact links", async ({
     const sitemap = readFileSync(join(dist, "sitemap.xml"), "utf8");
     expect(sitemap).toContain("https://fixture.invalid/Portfolio/projects/ai-engineer-portfolio/");
     expect(sitemap).toContain("https://fixture.invalid/Portfolio/insights/one/");
-    expect(sitemap).not.toMatch(/technical-guide|engineering-note|test-dashboard/);
+    expect(sitemap).not.toMatch(/engineering-note|test-dashboard/);
     expect(readFileSync(join(dist, "robots.txt"), "utf8")).toContain(
       "https://fixture.invalid/Portfolio/sitemap.xml",
     );

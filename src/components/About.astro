@@ -1,12 +1,10 @@
 ---
 import { ArrowDownRight, ArrowUpRight, CodeXml, GraduationCap, Plus } from "@lucide/astro";
-import { profile, currentJob, jobs, verifiedMetrics } from "../data/profile";
+import { profile, currentJob, jobs } from "../data/profile";
 import { expertise } from "../data/expertise";
 import { projectPages } from "../data/projects";
-import { base, sitePath } from "../lib/paths";
+import { base } from "../lib/paths";
 const highlights = projectPages.filter((project) => project.highlight);
-const { education, photo } = profile;
-const metrics = verifiedMetrics();
 const month = (value: string) =>
   new Date(value + "-01T00:00:00Z").toLocaleDateString("en-US", {
     month: "short",
@@ -22,7 +20,6 @@ const month = (value: string) =>
       <h2>
         {profile.tagline.split(". ")[0]}. <span class="accent">{profile.tagline.split(". ")[1]}</span>
       </h2>
-      {photo && <img src={sitePath(photo)} loading="lazy" width="360" height="420" alt={profile.name} />}
     </div>
     <div class="story">
       <p>
@@ -78,13 +75,8 @@ const month = (value: string) =>
       <div class="eyebrow">Experience</div><h2>Professional journey</h2>
       <div class="background-item">
         <GraduationCap size={27} class="accent" /><div>
-          <h3>Education</h3><p>
-            {
-              [education.degree, education.specialization, education.university, education.year]
-                .filter(Boolean)
-                .join(" · ")
-            }
-          </p>
+          <h3>Education</h3>
+          <p>{profile.education}</p>
         </div>
       </div>
       {
@@ -130,23 +122,6 @@ const month = (value: string) =>
       }
     </div>
   </div>
-  {
-    metrics.length > 0 && (
-      <section class="wrap metrics">
-        <>
-          <h3>Professional milestones</h3>
-          <dl>
-            {metrics.map((m) => (
-              <div>
-                <dt>{m.label}</dt>
-                <dd>{m.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </>
-      </section>
-    )
-  }
 </section>
 <script>
   function openSkill() {
@@ -166,10 +141,6 @@ const month = (value: string) =>
 <style>
   .about h2 {
     max-width: 11em;
-  }
-  .about img {
-    margin-top: 30px;
-    border-radius: var(--radius);
   }
   .story p {
     margin-bottom: 20px;
@@ -293,19 +264,6 @@ const month = (value: string) =>
   .timeline .plus {
     right: 0.25rem;
     top: 15px;
-  }
-  .metrics {
-    margin-top: 50px;
-  }
-  .metrics dl {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 30px;
-    margin-top: 20px;
-  }
-  .metrics dd {
-    font: 600 2rem var(--display);
-    color: var(--accent);
   }
   @media (min-width: 690px) and (max-width: 900px) {
     .background {

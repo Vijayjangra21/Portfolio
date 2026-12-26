@@ -1,12 +1,12 @@
 import type { ImageMetadata } from "astro";
 import portfolio from "../assets/portfolio-home.png";
 
-export type Project = {
+type Project = {
   name: string;
   slug: string;
   category: string;
   published: boolean;
-  status?: "Planned" | "In development" | "Implemented" | "Released";
+  status: string;
   thumbnail?: ImageMetadata;
   highlight?: string;
   overview?: string;
@@ -16,15 +16,11 @@ export type Project = {
   technologies?: string[];
   features?: string[];
   challenges?: string;
-  results?: string;
   value?: string;
-  github?: string;
   demo?: string;
-  video?: { src: string; captions: string };
-  caseStudy?: string;
 };
 
-export const projects: Project[] = [
+const projects: Project[] = [
   {
     name: "Dynamic AI Engineer Portfolio",
     slug: "ai-engineer-portfolio",
@@ -54,48 +50,6 @@ export const projects: Project[] = [
     value:
       "A single source for each role, project or link makes updates easier and keeps unpublished material out of the public pages.",
     demo: "/#home",
-  },
-  {
-    name: "AI Video Analytics Platform",
-    slug: "video-analytics",
-    category: "Computer vision",
-    published: false,
-    status: "Planned",
-  },
-  {
-    name: "AI Dataset Quality Analyzer",
-    slug: "dataset-quality",
-    category: "AI",
-    published: false,
-    status: "Planned",
-  },
-  {
-    name: "Edge AI Benchmarking Toolkit",
-    slug: "edge-benchmarks",
-    category: "Edge AI",
-    published: false,
-    status: "Planned",
-  },
-  {
-    name: "Real-Time Object Detection Application",
-    slug: "real-time-detection",
-    category: "Computer vision",
-    published: false,
-    status: "Planned",
-  },
-  {
-    name: "AI-Powered Image Processing API",
-    slug: "image-api",
-    category: "AI",
-    published: false,
-    status: "Planned",
-  },
-  {
-    name: "Intelligent Automation Dashboard",
-    slug: "automation-dashboard",
-    category: "Dashboards",
-    published: false,
-    status: "Planned",
   },
 ];
 export const projectPages = projects.filter((p) => p.published && p.overview);

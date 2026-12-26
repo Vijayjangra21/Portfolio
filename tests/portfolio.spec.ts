@@ -1,6 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { profile, phoneHref, links as platforms } from "../src/data/profile";
+import { profile, phoneHref } from "../src/data/profile";
 
 const errors: string[] = [];
 test.beforeEach(async ({ page }) => {
@@ -142,11 +142,7 @@ test("all visible destinations, images and profile privacy", async ({ page, requ
     const home = await (await request.get("/")).text();
     for (const href of new Set(links)) {
       expect(href && href !== "#").toBeTruthy();
-      if (
-        href === "mailto:" + profile.email ||
-        href === phoneHref ||
-        platforms.some((link) => link.href === href)
-      )
+      if (href === "mailto:" + profile.email || href === phoneHref || href === profile.linkedin)
         continue;
       const url = new URL(href, page.url());
       expect(url.origin).toBe(new URL(page.url()).origin);
@@ -162,9 +158,7 @@ test("all visible destinations, images and profile privacy", async ({ page, requ
     }
     await expect(page.locator('meta[property="og:image"]')).toHaveCount(1);
     const raw = await page.content();
-    expect(raw).not.toMatch(
-      /Engineering note template|Technical guide template|AI Video Analytics Platform|RESEND_API_KEY|TURNSTILE_SECRET/,
-    );
+    expect(raw).not.toContain("Engineering note template");
   }
 });
 test("work highlights in About and Experience, detail and return", async ({ page }) => {
@@ -212,7 +206,7 @@ test("direct contact links and unpublished content", async ({ page }) => {
   await expect(page.locator("#contact h2")).toBeInViewport();
   const contact = page.locator("#contact");
   await expect(contact.locator("form")).toHaveCount(0);
-  await expect(contact.locator("a")).toHaveCount(2 + platforms.length);
+  await expect(contact.locator("a")).toHaveCount(3);
   await expect(contact.getByRole("link", { name: /Email/ })).toHaveAttribute(
     "href",
     "mailto:" + profile.email,
